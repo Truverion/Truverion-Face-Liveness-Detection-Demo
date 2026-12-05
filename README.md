@@ -1,50 +1,81 @@
-# TRUVERION Face Liveness Detection Demo
+# Truverion Face Liveness Detection SDK
 
-Two separate apps in one folder: **Streamlit** and **FastAPI**. They use the same liveness SDK adapter. No Flask, no Gradio, and no `run_demo.sh` are included.
+**Linux demo for single-image face liveness detection.** Check a face image for signs of a presentation attack and inspect the SDK’s liveness score, decision, and face coordinates. Streamlit and FastAPI use the same SDK adapter.
 
-```text
-TRUVERION-Face-Liveness-Demo/
-├── streamlit/app.py          # Streamlit demo UI
-├── fastapi/fastapi_app.py    # FastAPI backend
-├── shared/liveness.py        # SDK adapter; REAL/SPOOF, score and face geometry
-├── examples/                 # optional, bring your own 1.jpg ... 10.jpg (NOT bundled)
-├── install.sh
-├── requirements.txt
-└── run_all.sh
-```
+[📚 Developer documentation](https://docs.truverion.tech) · [⬇️ Download SDK engine](https://drive.google.com/file/d/1E2ZuU5vLx5gnpId-ZVM9ag6v6b4GMwVt/view?usp=sharing) · [🌐 Truverion website](https://truverion.tech) · [✉️ SDK and licensing support](mailto:contact@truverion.tech)
 
-## Images
-No example images or `examples/` folder are shipped in this ZIP. Keep your own `examples/` folder containing `1.jpg` through `10.jpg` in the project root. The app automatically reads those images when present; otherwise, upload or capture a photo directly. When extracting an update, keep your existing `examples/` folder.
+## Demo options
+
+| Demo | What you can do | Run on Linux |
+| :--- | :--- | :--- |
+| 🖥️ **Streamlit** | Upload or capture a photo, adjust the threshold, and inspect the detected face, liveness decision, score, and head pose. | [`./run_all.sh -s`](#run-the-demos) |
+| 🔌 **FastAPI + Postman** | Submit an image as a file or Base64 JSON and inspect the structured SDK response. | [`./run_all.sh -f`](#run-the-demos) · [API reference](#api-reference) |
+
+## Quick start
+
+1. On Ubuntu 22.04, [download the Face Liveness Detection SDK engine](https://drive.google.com/file/d/1E2ZuU5vLx5gnpId-ZVM9ag6v6b4GMwVt/view?usp=sharing) and extract `engine/` and `dependency/` into the project root.
+2. Run [the installer](#install-on-ubuntu-2204) and [configure your SDK license](#configure-the-sdk-license).
+3. [Start Streamlit or FastAPI](#run-the-demos) from the project root.
+
+## Demo walkthrough
+
+### 🖥️ Streamlit · Select a face image
+
+Upload a photo, capture one with the camera, or choose an image from your local sample gallery. Preview it, set the threshold, and run the liveness check.
+
+![Streamlit liveness demo showing image sources, preview, and threshold](assets/streamlit-liveness-input.webp)
+
+### 🖥️ Streamlit · Inspect the result
+
+The example shows a **SPOOF** decision with a liveness score of **0.1572** at a threshold of **0.50**. The result also displays the face box, head pose, and processing time. Expand the technical response to see the SDK JSON.
+
+![Streamlit liveness result showing a spoof decision and face geometry](assets/streamlit-liveness-result.webp)
+
+### 🔌 FastAPI · Test the endpoint in Postman
+
+Send `POST http://localhost:8000/api/check_liveness`. In **Body → form-data**, add an `image` field with type **File**. The screenshot shows an HTTP 200 response with a `SPOOF` decision, score, threshold, processing time, and face rectangle.
+
+![Postman request to FastAPI with multipart image upload and a structured liveness response](assets/fastapi-liveness-postman.webp)
 
 ## Install on Ubuntu 22.04
 
-Extract the Truverion Face Liveness SDK's `engine/` and `dependency/` folders into the demo root. The installer checks for `engine/header.py`, `engine/bin/`, and `dependency/libimutils.so_for_ubuntu22` before requesting sudo.
+[Download the SDK engine archive](https://drive.google.com/file/d/1E2ZuU5vLx5gnpId-ZVM9ag6v6b4GMwVt/view?usp=sharing) and extract its `engine/` and `dependency/` folders into the project root. The installer checks for `engine/header.py`, `engine/bin/`, and `dependency/libimutils.so_for_ubuntu22` before requesting sudo.
 
 ```bash
-cd TRUVERION-Face-Liveness-Demo
 ./install.sh
 ```
 
-The installer runs these system setup commands:
+The installer installs the system packages, copies the native SDK libraries, creates `.venv`, and installs the Python requirements. When present, `dependency/openvino/` is copied to `/usr/lib/openvino/`.
+
+### Configure the SDK license
+
+Set `FL_LICENSE_KEY` in the terminal where you launch the demo, or place your authorized `license.txt` in the project root.
+
+## Run the demos
 
 ```bash
-sudo apt-get update -y && sudo apt-get install -y python3 python3-pip python3-venv libcurl4-openssl-dev libssl-dev libtbb-dev
-sudo cp -f dependency/libimutils.so_for_ubuntu22 /usr/lib/libimutils.so
+./run_all.sh -s  # Streamlit
+./run_all.sh -f  # FastAPI
 ```
 
-If the SDK includes `dependency/openvino/`, the installer copies it to `/usr/lib/openvino/`. It then creates `.venv` and installs the Python dependencies for both apps. Before launching, set `FL_LICENSE_KEY` or place your authorized `license.txt` in the demo root.
+- **Streamlit:** [localhost:8501](http://localhost:8501)
+- **FastAPI interactive docs:** [localhost:8000/docs](http://localhost:8000/docs)
 
-## Run
+## API reference
 
-```bash
-./run_all.sh -s   # Streamlit: http://localhost:8501
-./run_all.sh -f   # FastAPI:   http://localhost:8000
-```
+| Method and route | Input or purpose |
+| :--- | :--- |
+| `POST /api/check_liveness` | Multipart `image` file and optional `threshold` (default `0.5`). |
+| `POST /api/check_liveness_base64` | JSON with `image` as a Base64 JPEG or PNG and optional `threshold`. |
+| `GET /health` | View SDK presence metadata. |
 
-FastAPI interactive docs: http://localhost:8000/docs
+## Project structure
 
-## Postman
+| Path | Purpose |
+| :--- | :--- |
+| `streamlit/app.py` | Interactive demo |
+| `fastapi/fastapi_app.py` | REST API |
+| `shared/liveness.py` | Shared SDK adapter |
+| `examples/` | Optional local sample gallery |
 
-* `POST http://localhost:8000/api/check_liveness` — Body > form-data: `image` (File), optional `threshold` (Text, default `0.5`).
-* `POST http://localhost:8000/api/check_liveness_base64` — JSON `{ "image": "<base64 JPEG/PNG>", "threshold": 0.5 }`.
-* `GET http://localhost:8000/health` — SDK presence metadata.
+To enable the sample gallery, add your own images named `1.jpg` through `10.jpg` under `examples/`. The Streamlit demo also accepts uploads and camera captures.
