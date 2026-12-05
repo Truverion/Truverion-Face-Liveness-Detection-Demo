@@ -1,41 +1,26 @@
 # Truverion Face Liveness Detection SDK
 
-**Linux demo for single-image face liveness detection.** Check a face image for signs of a presentation attack and inspect the SDK’s liveness score, decision, and face coordinates. Streamlit and FastAPI use the same SDK adapter.
+**Linux developer demo for single-image presentation attack detection.** Evaluate a face image in Streamlit or send it to FastAPI. Both demos use the same native SDK and return a liveness decision and score.
 
-[📚 Developer documentation](https://docs.truverion.tech) · [⬇️ Download SDK engine](https://drive.google.com/file/d/1E2ZuU5vLx5gnpId-ZVM9ag6v6b4GMwVt/view?usp=sharing) · [🌐 Truverion website](https://truverion.tech) · [✉️ SDK and licensing support](mailto:contact@truverion.tech)
+[⬇️ Download Linux SDK engine](https://drive.google.com/file/d/1E2ZuU5vLx5gnpId-ZVM9ag6v6b4GMwVt/view?usp=sharing) · [📚 Developer documentation](https://docs.truverion.tech) · [✉️ SDK and licensing support](mailto:contact@truverion.tech)
 
 ## Demo options
 
-| Demo | What you can do | Run on Linux |
+| Demo | Use it to | Local address |
 | :--- | :--- | :--- |
-| 🖥️ **Streamlit** | Upload or capture a photo, adjust the threshold, and inspect the detected face, liveness decision, score, and head pose. | [`./run_all.sh -s`](#run-the-demos) |
-| 🔌 **FastAPI + Postman** | Submit an image as a file or Base64 JSON and inspect the structured SDK response. | [`./run_all.sh -f`](#run-the-demos) · [API reference](#api-reference) |
+| 🖥️ **Streamlit** | Upload or capture a face image and inspect the decision, score, face box, and head pose. | [localhost:8501](http://localhost:8501) |
+| 🔌 **FastAPI + Postman** | Submit a file or Base64 image and inspect the JSON response. | [localhost:8000/docs](http://localhost:8000/docs) |
 
 ## Quick start
 
 1. On Ubuntu 22.04, [download the Face Liveness Detection SDK engine](https://drive.google.com/file/d/1E2ZuU5vLx5gnpId-ZVM9ag6v6b4GMwVt/view?usp=sharing) and extract `engine/` and `dependency/` into the project root.
-2. Run [the installer](#install-on-ubuntu-2204) and [configure your SDK license](#configure-the-sdk-license).
-3. [Start Streamlit or FastAPI](#run-the-demos) from the project root.
+2. Run the [installer](#install-on-ubuntu-2204) and [configure your SDK license](#configure-the-sdk-license).
+3. From the project root, choose a demo to run:
 
-## Demo walkthrough
-
-### 🖥️ Streamlit · Select a face image
-
-Upload a photo, capture one with the camera, or choose an image from your local sample gallery. Preview it, set the threshold, and run the liveness check.
-
-![Streamlit liveness demo showing image sources, preview, and threshold](assets/streamlit-liveness-input.webp)
-
-### 🖥️ Streamlit · Inspect the result
-
-The example shows a **SPOOF** decision with a liveness score of **0.1572** at a threshold of **0.50**. The result also displays the face box, head pose, and processing time. Expand the technical response to see the SDK JSON.
-
-![Streamlit liveness result showing a spoof decision and face geometry](assets/streamlit-liveness-result.webp)
-
-### 🔌 FastAPI · Test the endpoint in Postman
-
-Send `POST http://localhost:8000/api/check_liveness`. In **Body → form-data**, add an `image` field with type **File**. The screenshot shows an HTTP 200 response with a `SPOOF` decision, score, threshold, processing time, and face rectangle.
-
-![Postman request to FastAPI with multipart image upload and a structured liveness response](assets/fastapi-liveness-postman.webp)
+   ```bash
+   ./run_all.sh -s  # Streamlit
+   ./run_all.sh -f  # FastAPI
+   ```
 
 ## Install on Ubuntu 22.04
 
@@ -51,15 +36,23 @@ The installer installs the system packages, copies the native SDK libraries, cre
 
 Set `FL_LICENSE_KEY` in the terminal where you launch the demo, or place your authorized `license.txt` in the project root.
 
-## Run the demos
+## Demo walkthrough
 
-```bash
-./run_all.sh -s  # Streamlit
-./run_all.sh -f  # FastAPI
-```
+### Streamlit
 
-- **Streamlit:** [localhost:8501](http://localhost:8501)
-- **FastAPI interactive docs:** [localhost:8000/docs](http://localhost:8000/docs)
+**Select an image.** Upload a file, capture a photo with your camera, or choose from your local sample gallery. Preview the image and set the threshold before running the check.
+
+![Streamlit image selection, preview, and threshold controls](assets/streamlit-liveness-input.webp)
+
+**Review the decision.** This example returned **SPOOF** with a score of **0.1572** at a threshold of **0.50**. The result also shows the detected face, head pose, and processing time. Expand the technical response to see the SDK JSON.
+
+![Streamlit spoof result with liveness score, face coordinates, and head pose](assets/streamlit-liveness-result.webp)
+
+### FastAPI with Postman
+
+Send `POST http://localhost:8000/api/check_liveness`. In **Body → form-data**, add an `image` field with type **File**. The screenshot shows an HTTP 200 response with the decision, score, threshold, processing time, and face rectangle.
+
+![Postman sending a face image to FastAPI and displaying the liveness response](assets/fastapi-liveness-postman.webp)
 
 ## API reference
 
@@ -68,6 +61,14 @@ Set `FL_LICENSE_KEY` in the terminal where you launch the demo, or place your au
 | `POST /api/check_liveness` | Multipart `image` file and optional `threshold` (default `0.5`). |
 | `POST /api/check_liveness_base64` | JSON with `image` as a Base64 JPEG or PNG and optional `threshold`. |
 | `GET /health` | View SDK presence metadata. |
+
+With FastAPI running, replace `face.jpg` with the path to your test image:
+
+```bash
+curl --request POST http://localhost:8000/api/check_liveness \
+  --form 'image=@face.jpg' \
+  --form 'threshold=0.5'
+```
 
 ## Project structure
 
@@ -79,3 +80,5 @@ Set `FL_LICENSE_KEY` in the terminal where you launch the demo, or place your au
 | `examples/` | Optional local sample gallery |
 
 To enable the sample gallery, add your own images named `1.jpg` through `10.jpg` under `examples/`. The Streamlit demo also accepts uploads and camera captures.
+
+[Truverion website](https://truverion.tech)
