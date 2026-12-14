@@ -1,19 +1,71 @@
 <img src="assets/truverion-logo.svg" alt="Truverion" width="240">
 
-# Truverion Face Liveness Detection for Linux
+# Face Liveness Detection for Linux
 
-Evaluate a face image for signs of a presentation attack.
+Assess a face image for liveness and review the score against the configured threshold.
+
+[GitBook guide](https://docs.truverion.tech/face-biometrics/face-liveness-detection-sdk/desktop-and-server/linux/sample-application) · [Requirements](#requirements) · [Setup](#setup) · [Sample application](#sample-application) · [Contact & Support](#contact--support)
 
 ## Download the demo
 
 [Truverion-Face-Liveness-Detection-Demo.zip](https://drive.google.com/file/d/1Y_I8enkbjQ1gRm2rn1BrAIdKkf_44xsO/view?usp=sharing)
 
-For SDK setup and integration guides, see the [Developer documentation](https://docs.truverion.tech).
+## Features
 
-## Demo walkthrough
+- Streamlit interface for trying the workflow with sample inputs.
+- FastAPI service with interactive documentation and a health endpoint.
+- Native SDK setup and hardware ID lookup for offline licensing.
+
+## Requirements
+
+- Ubuntu 22.04, sudo access for installation, and network access for system and Python packages.
+- Matching native SDK files and a license valid for the target machine.
+
+## Setup
+
+### Add the native SDK
+
+Extract the demo ZIP. From the extracted project folder, add the matching `engine/` and `dependency/` directories. The v7 liveness `engine/header.py`, `engine/bin/`, and `dependency/libimutils.so_for_ubuntu22`. Keep `dependency/openvino/` when supplied.
+
+### Install and activate
+
+```bash
+chmod +x install.sh run_all.sh
+./install.sh
+./run_all.sh --hwid
+```
+
+Run the installer as your regular user with sudo available. It creates a project-local `.venv`. Create that environment on the destination device if you move the demo to a new machine.
+
+Use the hardware ID to request an offline license, then save the issued `license.txt` beside `run_all.sh`. For online activation, set `FL_LICENSE_KEY` in the launch terminal. `-h` is also accepted.
+
+## Sample application
+
+| Mode | Command | Open locally |
+| --- | --- | --- |
+| Streamlit | `./run_all.sh -s` | [localhost:8501](http://127.0.0.1:8501) |
+| FastAPI | `./run_all.sh -f` | [localhost:8000/docs](http://127.0.0.1:8000/docs) |
+
+Use separate terminals to run both services. The entry points are `streamlit/app.py` and `fastapi/app.py`.
+
+Upload or capture a face image and review the liveness score. FastAPI provides `POST /api/check_liveness` and `POST /api/check_liveness_base64`.
+
+### Walkthrough
 
 ![Fastapi liveness postman](assets/fastapi-liveness-postman.webp)
 
 ![Streamlit liveness input](assets/streamlit-liveness-input.webp)
 
 ![Streamlit liveness result](assets/streamlit-liveness-result.webp)
+
+## Troubleshooting
+
+- **Python cannot start after moving the demo.** Move the copied `.venv` aside and run `./install.sh` in the extracted project on the destination machine.
+- **SDK activation fails.** Confirm the license matches the target device and that the launch terminal has the intended license configuration.
+- **Native SDK fails to load.** If OpenVINO reports `file too short` or a library is missing, re-extract the matching SDK on Linux so symbolic links are preserved, then rerun the installer.
+
+## Contact & Support
+
+[🌐 Website](https://truverion.tech) · [LinkedIn](https://www.linkedin.com/company/truverion) · [Facebook](https://www.facebook.com/share/1FbpXN8z6x/) · [X](https://x.com/Truverion)
+
+[✉️ Email](mailto:contact@truverion.tech) · [WhatsApp](https://wa.me/17062541372) · [Telegram](https://t.me/truverion) · [Support guide](https://docs.truverion.tech/resources-and-support/contact-and-support)
