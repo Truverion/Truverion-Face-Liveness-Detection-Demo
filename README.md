@@ -6,11 +6,10 @@ Assess a face image for liveness and review the score against the configured thr
 
 ## Download the demo
 
-**[Request demo access](mailto:contact@truverion.tech?subject=Demo%20access%20request%20%E2%80%94%20Truverion-Face-Liveness-Detection-Demo.zip)**
+Demo downloads are available by request.
 
-Include the Google account email you’ll use to open the ZIP. Once you have access, sign in to that account and download [Truverion-Face-Liveness-Detection-Demo.zip](https://drive.google.com/file/d/1Y_I8enkbjQ1gRm2rn1BrAIdKkf_44xsO/view?usp=sharing), the runnable project for Linux.
-
-Extract the project ZIP and follow the [setup instructions](#setup).
+1. **[Request access](mailto:contact@truverion.tech?subject=Demo%20access%20request%20%E2%80%94%20Truverion-Face-Liveness-Detection-Demo.zip).** Include the email address associated with the Google account you’ll use to download the demo.
+2. **[Download Truverion-Face-Liveness-Detection-Demo.zip](https://drive.google.com/file/d/1Y_I8enkbjQ1gRm2rn1BrAIdKkf_44xsO/view?usp=sharing).** Once access is granted, sign in with that account, extract the ZIP, and follow the [setup instructions](#setup).
 
 [Platform guide](https://docs.truverion.tech/face-biometrics/face-liveness-detection-sdk/desktop-and-server/linux/sample-application) · [Requirements](#requirements) · [Setup](#setup) · [Walkthrough](#walkthrough) · [Support](#contact--support)
 
