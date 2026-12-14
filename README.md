@@ -4,11 +4,13 @@
 
 Assess a face image for liveness and review the score against the configured threshold.
 
-[GitBook guide](https://docs.truverion.tech/face-biometrics/face-liveness-detection-sdk/desktop-and-server/linux/sample-application) · [Requirements](#requirements) · [Setup](#setup) · [Sample application](#sample-application) · [Contact & Support](#contact--support)
-
 ## Download the demo
 
-[Truverion-Face-Liveness-Detection-Demo.zip](https://drive.google.com/file/d/1Y_I8enkbjQ1gRm2rn1BrAIdKkf_44xsO/view?usp=sharing)
+**[Truverion-Face-Liveness-Detection-Demo.zip](https://drive.google.com/file/d/1Y_I8enkbjQ1gRm2rn1BrAIdKkf_44xsO/view?usp=sharing)**
+
+Extract the ZIP and follow the setup steps below for Linux.
+
+[Platform guide](https://docs.truverion.tech/face-biometrics/face-liveness-detection-sdk/desktop-and-server/linux/sample-application) · [Requirements](#requirements) · [Setup](#setup) · [Walkthrough](#walkthrough) · [Support](#contact--support)
 
 ## Features
 
@@ -37,7 +39,7 @@ chmod +x install.sh run_all.sh
 
 Run the installer as your regular user with sudo available. It creates a project-local `.venv`. Create that environment on the destination device if you move the demo to a new machine.
 
-Use the hardware ID to request an offline license, then save the issued `license.txt` beside `run_all.sh`. For online activation, set `FL_LICENSE_KEY` in the launch terminal. `-h` is also accepted.
+Use the hardware ID to request an offline license, then save the issued `license.txt` beside `run_all.sh`. Truverion provides offline licenses for Linux demos. `-h` is also accepted.
 
 ## Sample application
 
@@ -61,7 +63,7 @@ Upload or capture a face image and review the liveness score. FastAPI provides `
 ## Troubleshooting
 
 - **Python cannot start after moving the demo.** Move the copied `.venv` aside and run `./install.sh` in the extracted project on the destination machine.
-- **SDK activation fails.** Confirm the license matches the target device and that the launch terminal has the intended license configuration.
+- **SDK activation fails.** Confirm the license matches the target device and that `license.txt` is beside `run_all.sh`.
 - **Native SDK fails to load.** If OpenVINO reports `file too short` or a library is missing, re-extract the matching SDK on Linux so symbolic links are preserved, then rerun the installer.
 
 ## Contact & Support
