@@ -4,9 +4,11 @@
 
 Evaluate a face image for signs of a presentation attack.
 
-## Demo status
+## Download the demo
 
-The replacement Linux sample is pending upload. This branch currently contains the README. For SDK setup and integration guides, see the [Developer documentation](https://docs.truverion.tech).
+[Truverion-Face-Liveness-Detection-Demo.zip](https://drive.google.com/file/d/1Y_I8enkbjQ1gRm2rn1BrAIdKkf_44xsO/view?usp=sharing)
+
+For SDK setup and integration guides, see the [Developer documentation](https://docs.truverion.tech).
 
 ## Demo walkthrough
 
