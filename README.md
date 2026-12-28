@@ -1,8 +1,12 @@
 <img src="assets/truverion-logo.svg" alt="Truverion" width="240">
 
-# Face Liveness Detection for Linux
+# Face Liveness Detection SDK for Linux
 
-Assess a face image for liveness and review the score against the configured threshold.
+Truverion Face Liveness Detection SDK for Linux provides passive facial liveness detection and face anti-spoofing capabilities for identity verification and biometric authentication.
+
+Evaluate facial images for presentation attacks, including printed photographs and screen replays, using offline processing and on-premises deployment.
+
+[Face Liveness Detection SDK](https://truverion.tech/face-liveness-detection-sdk/) · [Online Demo](https://truverion.tech/face-verification-lab/) · [Developer Documentation](https://docs.truverion.tech/face-biometrics/face-liveness-detection-sdk)
 
 ## Download the demo
 
@@ -15,10 +19,16 @@ Demo downloads are available by request.
 
 ## Features
 
-- Streamlit interface for trying the workflow with sample inputs.
-- FastAPI service with interactive documentation and a health endpoint.
-- Native SDK setup and hardware ID lookup for offline licensing.
-
+- Passive face liveness detection
+- Facial anti-spoofing
+- Printed photograph and screen replay detection
+- Liveness scoring and configurable decision thresholds
+- Offline face liveness processing
+- On-premises deployment
+- Python integration
+- Streamlit demonstration interface
+- FastAPI REST endpoints
+- Hardware-based offline license activation
 ## Requirements
 
 - Ubuntu 22.04, sudo access for installation, and network access for system and Python packages.
@@ -66,6 +76,18 @@ Upload or capture a face image and review the liveness score. FastAPI provides `
 - **Python cannot start after moving the demo.** Move the copied `.venv` aside and run `./install.sh` in the extracted project on the destination machine.
 - **SDK activation fails.** Confirm the license matches the target device and that `license.txt` is beside `run_all.sh`.
 - **Native SDK fails to load.** If OpenVINO reports `file too short` or a library is missing, re-extract the matching SDK on Linux so symbolic links are preserved, then rerun the installer.
+
+## Licensing and Evaluation
+
+The Truverion Face Liveness Detection SDK is available for evaluation and commercial deployment.
+
+- 30-day free evaluation license
+- Perpetual commercial license
+- One-time payment
+- Unlimited verification within licensed deployments
+- No per-verification fees
+
+[View Pricing and Licensing](https://truverion.tech/pricing/) · [Request a Free Trial](https://truverion.tech/contact-us/)
 
 ## Contact & Support
 
