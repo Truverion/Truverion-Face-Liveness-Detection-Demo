@@ -3,13 +3,13 @@
   <img src="assets/truverion-logo.svg" alt="Truverion" width="240">
 </picture>
 
-# Face Liveness Detection SDK for Linux
+# Face Liveness Detection SDK for Linux with Python
 
-Truverion Face Liveness Detection SDK for Linux provides passive facial liveness detection and face anti-spoofing capabilities for identity verification and biometric authentication.
+Test passive face anti-spoofing with Truverion’s Linux SDK. Submit a single face image and inspect the liveness score, decision threshold, and result for signs of a printed photo or screen replay.
 
-Evaluate facial images for presentation attacks, including printed photographs and screen replays, using offline processing and on-premises deployment.
+Use Streamlit to review individual captures or FastAPI to integrate the check into a Python application. The SDK runs offline on your own infrastructure.
 
-[Face Liveness Detection SDK](https://truverion.tech/face-liveness-detection-sdk/) · [Online Demo](https://truverion.tech/face-verification-lab/) · [Developer Documentation](https://docs.truverion.tech/face-biometrics/face-liveness-detection-sdk)
+[Face Liveness Detection SDK](https://truverion.tech/face-liveness-detection-sdk/) · [Face Liveness Lab](https://truverion.tech/face-verification-lab/) · [Linux Liveness API](https://docs.truverion.tech/face-biometrics/face-liveness-detection-sdk/desktop-and-server/linux/api-reference)
 
 ## Download the demo
 
