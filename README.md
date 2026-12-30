@@ -1,4 +1,7 @@
-<img src="assets/truverion-logo.svg" alt="Truverion" width="240">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Truverion/.github/c2adb4bb4ab4314185fb13701be2771d1ad6f2c1/profile/assets/truverion-logo-dark.svg">
+  <img src="assets/truverion-logo.svg" alt="Truverion" width="240">
+</picture>
 
 # Face Liveness Detection SDK for Linux
 
@@ -38,7 +41,7 @@ Demo downloads are available by request.
 
 ### Add the native SDK
 
-Extract the demo ZIP. From the extracted project folder, add the matching `engine/` and `dependency/` directories. The v7 liveness `engine/header.py`, `engine/bin/`, and `dependency/libimutils.so_for_ubuntu22`. Keep `dependency/openvino/` when supplied.
+Extract the ZIP. Place the v7 Face Liveness SDK folders beside `run_all.sh`. Check for `engine/header.py`, `engine/bin/`, and `dependency/libimutils.so_for_ubuntu22`. Keep `dependency/openvino/` if supplied.
 
 ### Install and activate
 
@@ -65,7 +68,11 @@ Upload or capture a face image and review the liveness score. FastAPI provides `
 
 ### Walkthrough
 
-![Fastapi liveness postman](assets/fastapi-liveness-postman.webp)
+For local testing, send `POST http://127.0.0.1:8000/api/check_liveness`. Use this loopback address in place of `0.0.0.0` shown in Postman.
+
+The screenshots show a threshold of `0.50`. The Python demo defaults to `0.70`. Check the `threshold` returned with your result when comparing runs.
+
+![Face liveness request and response in Postman](assets/fastapi-liveness-postman.webp)
 
 ![Streamlit liveness input](assets/streamlit-liveness-input.webp)
 
@@ -76,6 +83,10 @@ Upload or capture a face image and review the liveness score. FastAPI provides `
 - **Python cannot start after moving the demo.** Move the copied `.venv` aside and run `./install.sh` in the extracted project on the destination machine.
 - **SDK activation fails.** Confirm the license matches the target device and that `license.txt` is beside `run_all.sh`.
 - **Native SDK fails to load.** If OpenVINO reports `file too short` or a library is missing, re-extract the matching SDK on Linux so symbolic links are preserved, then rerun the installer.
+
+## Related Linux demos
+
+To compare a capture with a reference portrait, use [1:1 Face Recognition](https://github.com/Truverion/Truverion-Face-Recognition-Demo). For screen replays or printed copies of an ID, see [ID Document Liveness Detection](https://github.com/Truverion/Truverion-ID-Document-Liveness-Detection-Demo).
 
 ## Licensing and Evaluation
 
